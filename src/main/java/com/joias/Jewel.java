@@ -13,7 +13,7 @@ public enum Jewel {
     REGENERACAO("regeneracao", "Joia da Regeneração", TextColor.color(0xFF6FB5),
             PotionEffectType.REGENERATION, 5, 2, true, "Concede o efeito de Regeneração."),
     VIDA("vida", "Joia da Vida", TextColor.color(0xE02A2A),
-            PotionEffectType.HEALTH_BOOST, 5, 3, true, "Concede o efeito de Vida Extra."),
+            PotionEffectType.HEALTH_BOOST, 5, 5, true, "Concede o efeito de Vida Extra."),
     PULO("pulo", "Joia do Pulo", TextColor.color(0x3FD04A),
             PotionEffectType.JUMP_BOOST, 5, 5, true, "Concede um super pulo."),
     TITA("tita", "Joia do Titã", TextColor.color(0x8B5A2B),
