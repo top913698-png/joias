@@ -20,15 +20,17 @@ joias:
     duracao: 5
     nivel: 2
   vida:
-    duracao: 45
-    nivel: 3
+    duracao: 5
+    nivel: 5          # cada nível = +4 de vida (5 = +20 = duas barras no total)
   pulo:
     duracao: 5
     nivel: 5
   tita:
     duracao: 20
     escala: 3.0       # tamanho do jogador (1.0 = normal)
-    vida-extra: 20.0  # vida extra em pontos (20 = 10 corações = 1 barra extra)
+    vida-extra: 10.0  # vida extra em pontos (10 = 5 corações = uma barra e meia no total)
+    dano-bonus: 0.4   # +40% de dano nos ataques
+    alcance-extra: 1.5  # blocos a mais de alcance de ataque (padrão do jogo é 3)
     velocidade-nivel: 3  # nível de Velocidade enquanto ativo (0 = sem velocidade)
   ladrao:
     duracao: 45
