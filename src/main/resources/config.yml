@@ -9,10 +9,10 @@ cooldown-segundos: 90
 joias:
   resistencia:
     duracao: 5
-    nivel: 2
+    nivel: 3
   forca:
-    duracao: 5
-    nivel: 2
+    duracao: 4
+    nivel: 3
   velocidade:
     duracao: 5
     nivel: 2
@@ -29,7 +29,7 @@ joias:
     duracao: 20
     escala: 3.0       # tamanho do jogador (1.0 = normal)
     vida-extra: 10.0  # vida extra em pontos (10 = 5 corações = uma barra e meia no total)
-    dano-bonus: 0.4   # +40% de dano nos ataques
+    dano-bonus: 0.5   # +40% de dano nos ataques
     alcance-extra: 1.5  # blocos a mais de alcance de ataque (padrão do jogo é 3)
     velocidade-nivel: 3  # nível de Velocidade enquanto ativo (0 = sem velocidade)
   ladrao:
