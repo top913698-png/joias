@@ -34,6 +34,8 @@ public final class JewelListener implements Listener {
     private final JoiasPlugin plugin;
     private final NamespacedKey scaleKey;
     private final NamespacedKey healthKey;
+    private final NamespacedKey damageKey;
+    private final NamespacedKey reachKey;
     private final Map<UUID, BukkitTask> titanTasks = new HashMap<>();
     // Quando (em milissegundos) cada joia fica pronta de novo, por jogador.
     private final Map<UUID, Map<Jewel, Long>> cooldowns = new HashMap<>();
@@ -42,6 +44,8 @@ public final class JewelListener implements Listener {
         this.plugin = plugin;
         this.scaleKey = new NamespacedKey(plugin, "tita_escala");
         this.healthKey = new NamespacedKey(plugin, "tita_vida");
+        this.damageKey = new NamespacedKey(plugin, "tita_dano");
+        this.reachKey = new NamespacedKey(plugin, "tita_alcance");
     }
 
     @EventHandler
@@ -115,6 +119,17 @@ public final class JewelListener implements Listener {
         player.addPotionEffect(new PotionEffect(
                 jewel.effect(), seconds * 20, Math.max(0, level - 1),
                 false, jewel.particles(), true));
+
+        // Health Boost só aumenta o máximo; enche os corações novos no tick seguinte.
+        if (jewel == Jewel.VIDA) {
+            double extra = 4.0 * level;
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                AttributeInstance max = player.getAttribute(Attribute.MAX_HEALTH);
+                if (max != null) {
+                    player.setHealth(Math.min(max.getValue(), player.getHealth() + extra));
+                }
+            });
+        }
         return true;
     }
 
@@ -167,6 +182,20 @@ public final class JewelListener implements Listener {
         healthAttr.addModifier(new AttributeModifier(healthKey, extraHealth,
                 AttributeModifier.Operation.ADD_NUMBER));
 
+        // Mais dano (em %, sobre o dano total) e mais alcance de ataque.
+        double damageBonus = plugin.getConfig().getDouble("joias.tita.dano-bonus", 0.4);
+        double extraReach = plugin.getConfig().getDouble("joias.tita.alcance-extra", 1.5);
+        AttributeInstance damageAttr = player.getAttribute(Attribute.ATTACK_DAMAGE);
+        AttributeInstance reachAttr = player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE);
+        if (damageAttr != null && damageBonus != 0) {
+            damageAttr.addModifier(new AttributeModifier(damageKey, damageBonus,
+                    AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        }
+        if (reachAttr != null && extraReach != 0) {
+            reachAttr.addModifier(new AttributeModifier(reachKey, extraReach,
+                    AttributeModifier.Operation.ADD_NUMBER));
+        }
+
         // Enche os corações novos.
         player.setHealth(Math.min(healthAttr.getValue(), player.getHealth() + extraHealth));
 
@@ -201,6 +230,10 @@ public final class JewelListener implements Listener {
         AttributeInstance healthAttr = player.getAttribute(Attribute.MAX_HEALTH);
         if (scaleAttr != null) scaleAttr.removeModifier(scaleKey);
         if (healthAttr != null) healthAttr.removeModifier(healthKey);
+        AttributeInstance damageAttr = player.getAttribute(Attribute.ATTACK_DAMAGE);
+        AttributeInstance reachAttr = player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE);
+        if (damageAttr != null) damageAttr.removeModifier(damageKey);
+        if (reachAttr != null) reachAttr.removeModifier(reachKey);
     }
 
     public void cleanupAll() {
