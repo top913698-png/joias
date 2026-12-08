@@ -9,7 +9,7 @@ cooldown-segundos: 90
 joias:
   resistencia:
     duracao: 30
-    nivel: 3
+    nivel: 5
   forca:
     duracao: 5
     nivel: 3
